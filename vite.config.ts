@@ -5,7 +5,7 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/candy-blast-world/',
+  base: '/find-the-difference-brain-puzzle/',
   plugins: [
     react(),
     tailwindcss(),
