@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: linear-gradient(160deg, #fffdf7 0%, #f0f6ff 52%, #fef7ec 100%);
+    color: #1e293b;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Play-Store button bevels */
+.btn-tactile {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-tactile:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.btn-emerald {
+  background: linear-gradient(180deg, #2ecc71 0%, #16a34a 100%);
+  box-shadow: 0 5px 0 #15803d, 0 10px 22px rgba(22, 163, 74, 0.28);
+}
+
+.btn-emerald:active:not(:disabled) {
+  box-shadow: 0 2px 0 #15803d, 0 4px 10px rgba(22, 163, 74, 0.22);
+}
+
+.btn-blue {
+  background: linear-gradient(180deg, #4b8bff 0%, #2563eb 100%);
+  box-shadow: 0 5px 0 #1d4ed8, 0 10px 22px rgba(37, 99, 235, 0.25);
+}
+
+.btn-blue:active:not(:disabled) {
+  box-shadow: 0 2px 0 #1d4ed8, 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.btn-amber {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 5px 0 #d97706, 0 10px 22px rgba(245, 158, 11, 0.28);
+}
+
+.btn-amber:active:not(:disabled) {
+  box-shadow: 0 2px 0 #d97706, 0 4px 10px rgba(245, 158, 11, 0.2);
+}
+
+.btn-surface {
+  background: #ffffff;
+  border: 1.5px solid #dce5f2;
+  box-shadow: 0 4px 0 #d2dceb, 0 8px 18px rgba(30, 41, 59, 0.06);
+}
+
+.btn-surface:active:not(:disabled) {
+  box-shadow: 0 1px 0 #d2dceb, 0 3px 8px rgba(30, 41, 59, 0.06);
+}
+
+/* Soft floating background shapes */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ring-found {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ring-wrong {
+  0% {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.65;
+  }
+}
+
+@keyframes board-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  40% {
+    transform: translate3d(6px, 0, 0);
+  }
+  60% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  80% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 40px), 100vh, 0) rotate(680deg);
+  }
+}
+
+@keyframes star-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-28deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.2) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes float-up-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(-50%, -10px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -44px, 0) scale(0.95);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 9.5s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: pop-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ring-found {
+  animation: ring-found 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ring-wrong {
+  animation: ring-wrong 520ms ease-out both;
+}
+
+.animate-hint-pulse {
+  animation: hint-pulse 1.15s ease-in-out infinite;
+}
+
+.animate-board-shake {
+  animation: board-shake 280ms ease-in-out;
+}
+
+.animate-star-burst {
+  animation: star-burst 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-up {
+  animation: float-up-fade 820ms ease-out both;
+}
+
+.confetti-piece {
+  animation: confetti-fall var(--dur, 2.4s) ease-in var(--delay, 0s) forwards;
+}
+
+.scene-board-bg {
+  background-color: #ffffff;
+  background-image: radial-gradient(#e8eef7 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.scroll-soft::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.scroll-soft::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-hint-pulse,
+  .confetti-piece {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Find the Difference – Brain Puzzle",
+  "description": "Spot the hidden differences across 112 colorful illustrated puzzles, daily challenges, hints, zoom controls, achievements, and offline play.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
